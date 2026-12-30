@@ -1,0 +1,27 @@
+{
+  "status": "partial_user_stop",
+  "checked_utc": "2026-12-30T14:49:44.328859+00:00",
+  "seconds_requested": 86400,
+  "elapsed_s": 5937.932,
+  "cycles": 1176,
+  "interval_s": 5,
+  "integrity": "ok",
+  "inventory": 1000,
+  "retained": 250000,
+  "first_id": 1176001,
+  "last_id": 1426000,
+  "inserted": 1176000,
+  "removed": 1176000,
+  "requests": {
+    "devices": 27704,
+    "events": 84593
+  },
+  "maxima_bytes": {
+    "api_peak": 12136448,
+    "watch_peak": 13778944,
+    "api_private": 5042176,
+    "watch_private": 7659520,
+    "wal_bytes": 1829312
+  },
+  "max_cycle_s": 6.874
+}

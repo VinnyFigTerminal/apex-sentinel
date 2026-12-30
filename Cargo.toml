@@ -1,0 +1,13 @@
+[package]
+name="apex-sentinel"
+version="0.1.11"
+edition="2021"
+license="MIT"
+
+[dependencies]
+axum="0.8"
+serde={version="1",features=["derive"]}
+serde_json={version="1",features=["raw_value"]}
+tokio={version="1",features=["macros","rt-multi-thread","process","time","net"]}
+sqlx={version="0.8",default-features=false,features=["runtime-tokio","sqlite"]}
+

@@ -1,0 +1,27 @@
+{
+  "start_utc": "2026-12-30T08:40:10.487285+00:00",
+  "elapsed_s": 3761.71,
+  "cycles": 3601,
+  "seconds_requested": 3600,
+  "events": {
+    "count": 53990,
+    "p50": 1.21,
+    "p95": 2.081,
+    "p99": 2.824,
+    "max": 38.017
+  },
+  "devices": {
+    "count": 17573,
+    "p50": 2.888,
+    "p95": 4.79,
+    "p99": 5.585,
+    "max": 42.357
+  },
+  "errors": [],
+  "max_cycle_s": 1.169,
+  "integrity": "ok",
+  "retained": 250000,
+  "inventory": 1000,
+  "inserted": 3601000,
+  "removed": 3601000
+}
