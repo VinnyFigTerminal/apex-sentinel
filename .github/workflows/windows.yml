@@ -1,0 +1,88 @@
+name: Windows x64
+'on':
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Windows SDK and Rust stable
+        shell: pwsh
+        run: |
+          $sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (!$sdk) { throw 'Windows SDK missing' }
+          $sdk.DirectoryName >> $env:GITHUB_PATH
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+          if ($LASTEXITCODE) { exit 1 }
+          rustup default stable-x86_64-pc-windows-msvc
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked
+      - run: ./tests/windows.ps1
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - name: Validate unsigned executable
+        run: ./scripts/package.ps1 target/release/apex-sentinel.exe unsigned
+      - name: Reject unsigned input in signed mode
+        shell: pwsh
+        run: |
+          try { ./scripts/package.ps1 unsigned/apex-sentinel.exe rejected -RequireSignature }
+          catch { if ($_.Exception.Message -eq 'Invalid signature, certificate or timestamp') { exit 0 }; throw }
+          throw 'Unsigned file accepted'
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apex-sentinel-windows-x64-unsigned
+          path: unsigned/apex-sentinel.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    if: github.repository == 'VinnyFigTerminal/apex-sentinel' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ENABLED == 'true'
+    needs: build
+    runs-on: windows-2025
+    environment: signpath
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.artifact }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
+          output-artifact-directory: signed
+      - name: Verify publisher, timestamp and version before hashing
+        env:
+          SIGNPATH_CERT_SHA256: ${{ vars.SIGNPATH_CERT_SHA256 }}
+        run: ./scripts/package.ps1 signed/apex-sentinel.exe verified -RequireSignature
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apex-sentinel-windows-x64-signed
+          path: |
+            verified/apex-sentinel.exe
+            verified/apex-sentinel.exe.sha256
+          if-no-files-found: error

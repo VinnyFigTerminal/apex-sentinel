@@ -1,8 +1,25 @@
 # Apex Sentinel
 
-Inventário local open-source do ecossistema Apex IT. A versão 0.1.11 observa o cache IPv4 do Windows sem enviar sondas, depender de Nmap ou acessar serviços externos.
+Inventário local open-source do ecossistema Apex IT. A versão 0.1.12 observa o cache IPv4 do Windows sem enviar sondas, depender de Nmap ou acessar serviços externos.
+
+[Segurança](SECURITY.md) · [Privacidade](PRIVACY.md) · [Code signing policy](docs/SIGNING.md) · [CI Windows](https://github.com/VinnyFigTerminal/apex-sentinel/actions/workflows/windows.yml)
 
 ## Instalação
+
+Para usar sem compilar, consulte as [releases](https://github.com/VinnyFigTerminal/apex-sentinel/releases). Baixe o executável em uma pasta privada, compare o SHA-256 com as notas e execute pelo PowerShell. A assinatura SignPath está em preparação.
+
+```powershell
+Get-FileHash .\apex-sentinel.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\apex-sentinel.exe
+```
+
+## Desinstalação
+
+Encerre watch e serve com Ctrl+C em cada terminal. Remova o executável e o arquivo de hash. Não há serviço instalado. Para apagar também o inventário e histórico, confirme o caminho de SENTINEL_DB ou sentinel.db e guarde antes qualquer backup desejado. Com todos os processos encerrados, remova apenas o banco escolhido e seus auxiliares -wal, -shm ou -journal. Verifique separadamente bancos de simulação, exportações e cópias de segurança.
+
+## Compilação local
+
+Para compilar os recursos do Windows, use o Developer PowerShell com rc.exe do Windows SDK no PATH ou o windres do MinGW-w64.
 
 Use Windows com Windows PowerShell 5.1, módulos NetTCPIP e DnsClient, Rust estável e compilador C compatível (Build Tools C++ para MSVC ou MinGW-w64 completo no PATH para GNU). O SQLite é compilado junto com o programa. A primeira compilação precisa das crates ou do cache local.
 

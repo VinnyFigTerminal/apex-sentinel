@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.12
+
+- Ícone e metadados de versão no executável Windows.
+- GitHub Actions para testes, compilação e preparação de assinatura opcional com verificação de certificado, carimbo de tempo e SHA-256.
+- Políticas de segurança, privacidade e assinatura, instruções de desinstalação e canal privado de vulnerabilidades.
+
 ## 0.1.11
 
 - Pico residente 28,8% menor na carga com picos e mediana privada final 18,2% menor na carga constante.
@@ -72,14 +78,3 @@
 - CLI de inventário IPv4 passivo para Windows, monitoramento periódico e configuração por ambiente.
 - Histórico de identificação e mudanças em SQLite, consultas JSON e API Axum opcional em loopback.
 - Testes de escopo e persistência, documentação de desenvolvimento e licença MIT.
-
-
-
-
-
-
-
-
-
-
-

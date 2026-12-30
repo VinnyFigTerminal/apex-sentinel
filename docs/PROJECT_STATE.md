@@ -1,8 +1,12 @@
-# Estado do Apex Sentinel 0.1.11
+# Estado do Apex Sentinel 0.1.12
 
 Discovery IPv4 passivo para Windows, simulação JSONL, CLI, intervalos, concorrência por lote, timeout, logs JSON e Core local com SQLite, eventos e API de consulta. Agent reservado. Licença MIT.
 
 Retenção opcional por idade e total de eventos, desativada por padrão. O comando prune aplica a política manualmente. discover e watch aplicam os limites após ciclos com gravação. O inventário não expira.
+
+## Distribuição
+
+A v0.1.12 inclui metadados PE, ícone e [CI Windows](https://github.com/VinnyFigTerminal/apex-sentinel/actions/workflows/windows.yml). Em Windows GNU, 18 testes passaram também em release. A validação local confirmou o SHA-256 e rejeitou tag divergente e executável sem assinatura no modo assinado. O canal de relatos privados está ativo. A [candidatura SignPath](SIGNING.md) aguarda confirmação de MFA e licenças, submissão, aprovação e teste real com certificado. A publicação da release continua manual.
 
 ## Validação
 

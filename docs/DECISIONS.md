@@ -71,3 +71,8 @@
 - Substituir a árvore de valores JSON intermediária por listas brutas por interface. O custo de validação sintática da linha permanece e somente as interfaces selecionadas precisam ser convertidas em vizinhos.
 - Compartilhar os vizinhos entre prefixos e produzir lotes sob demanda. Manter somente o lote corrente evita reter todas as strings serializadas até o final da gravação. A economia é maior em sub-redes com muitos dispositivos.
 - Avaliar separadamente a memória privada comprometida, o conjunto residente e o número de identificadores de recursos do Windows. Um aumento isolado de memória residente não comprova vazamento. O ensaio inclui repetições de picos e fases de recuperação, além de uma execução com cardinalidade constante.
+
+## v0.1.12
+
+- Gerar os recursos PE a partir do Cargo com rc.exe ou windres. Outros alvos ignoram os recursos. O ícone original do projeto está sob a licença MIT.
+- Fixar ações por commit. Separar compilação sem credenciais de assinatura em ambiente protegido. A CI tem somente leitura e não cria releases. Calcular o hash final após verificar o certificado e o carimbo de tempo.
