@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 35
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
@@ -37,6 +37,16 @@ jobs:
       - run: cargo build --release --locked
       - name: Validate unsigned executable
         run: ./scripts/package.ps1 target/release/apex-sentinel.exe unsigned
+      - name: Verify digest and reject mismatched tags
+        shell: pwsh
+        run: |
+          $expected = (Get-Content unsigned/apex-sentinel.exe.sha256 -Raw).Split(' ')[0]
+          if ((Get-FileHash unsigned/apex-sentinel.exe).Hash -ne $expected) { throw 'Wrong digest' }
+          $env:GITHUB_REF_TYPE = 'tag'
+          $env:GITHUB_REF_NAME = 'v0.0.0-invalid'
+          try { ./scripts/package.ps1 unsigned/apex-sentinel.exe rejected }
+          catch { if ($_.Exception.Message -eq 'Tag/version mismatch') { exit 0 }; throw }
+          throw 'Wrong tag accepted'
       - name: Reject unsigned input in signed mode
         shell: pwsh
         run: |

@@ -2,6 +2,8 @@
 
 ## 0.1.12
 
+- A CI verifica o hash e recusa tags divergentes e entradas sem assinatura no modo assinado.
+
 - Ícone e metadados de versão no executável Windows.
 - GitHub Actions para testes, compilação e preparação de assinatura opcional com verificação de certificado, carimbo de tempo e SHA-256.
 - Políticas de segurança, privacidade e assinatura, instruções de desinstalação e canal privado de vulnerabilidades.
